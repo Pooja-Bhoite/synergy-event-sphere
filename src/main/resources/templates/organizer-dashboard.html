@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Organizer Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .dashboard {
+            text-align: center;
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin: 50px auto;
+            width: 50%;
+            background-color: #f9f9f9;
+        }
+
+        .options {
+            text-align: center;
+        }
+
+        .button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            text-decoration: none;
+        }
+
+        .button-green {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .button-yellow {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .button-blue {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .button-red {
+            background-color: #f44336;
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h2>Organizer Dashboard</h2>
+        <hr>
+        <!-- Display the organizer's name dynamically -->
+        <p>Welcome, <span th:text="${organizerName}">[Organizer Name]</span>!</p>
+        <hr>
+        <div class="options">
+            <!-- Add dynamic URL for create-event -->
+            <a th:href="@{/organizer-dashboard/{id}/create-event(id=${id})}">
+                <button class="button button-green">Create Event</button>
+            </a>
+            <a th:href="@{/organizer-dashboard/{id}/manage-events(id=${id})}">
+                <button class="button button-yellow">Manage Events</button>
+            </a>
+            <a th:href="@{/organizer-dashboard/{id}/search-event(id=${id})}">
+                <button class="button button-blue">Search Events</button>
+            </a>
+            <a href="/">
+                <button class="button button-red">Logout</button>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

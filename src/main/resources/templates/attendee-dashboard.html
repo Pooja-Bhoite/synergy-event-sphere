@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendee Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .heading {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+        }
+        .welcome-text {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-top: 20px;
+        }
+        .btn-container {
+            display: flex;
+            flex-direction: column; /* Stack buttons vertically */
+            align-items: center; /* Center the buttons horizontally */
+            margin-top: 30px;
+        }
+        .btn {
+            margin: 10px 0; /* Add vertical space between buttons */
+            font-size: 18px;
+            padding: 15px; /* Adjust padding for consistent height */
+            width: 250px; /* Increased width for better alignment */
+            height: 60px; /* Fixed height for all buttons */
+            display: flex;
+            justify-content: center; /* Center the text horizontally */
+            align-items: center; /* Center the text vertically */
+        }
+
+        /* Remove underline from <a> tags */
+        a {
+            text-decoration: none; /* Remove underline from links */
+        }
+
+        /* Optionally, add a hover effect on buttons, if desired */
+        .btn:hover {
+            text-decoration: none; /* Ensure no underline on hover */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Dashboard Header -->
+        <h1 class="heading">Attendee Dashboard</h1>
+
+        <!-- Welcome Message -->
+        <p class="welcome-text">Welcome, <span th:text="${attendeeName}">Attendee Name</span>!</p>
+
+        <!-- Button Options -->
+        <div class="btn-container">
+            <a th:href="@{/attendee-dashboard/{id}/EventList(id=${id})}">
+                <button class="btn btn-primary">View Event List</button>
+            </a>
+            <a th:href="@{/attendee-dashboard/{id}/myBookings(id=${id})}">
+                <button class="btn btn-success">View My Bookings</button>
+            </a>
+            <a href="/">
+                <button class="btn btn-danger">Logout</button>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

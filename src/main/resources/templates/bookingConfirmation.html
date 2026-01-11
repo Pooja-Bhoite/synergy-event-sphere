@@ -1,0 +1,80 @@
+ 	<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmation</title>
+    <style>
+        body {
+            background-color: #f0f0f0; /* Light gray background */
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            margin: 50px auto;
+            max-width: 600px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            font-size: 24px;
+            color: #333;
+            text-align: center;
+        }
+        .confirmation-details {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        .event-details, .attendee-details {
+            margin-top: 20px;
+        }
+        .event-details span, .attendee-details span {
+            font-weight: bold;
+            color: #333;
+        }
+        .go-back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .go-back-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .go-back-btn:active {
+            background-color: #007bff;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Booking Confirmation</h1>
+        <div class="confirmation-details">
+            <p>Dear <span th:text="${attendeeName}"></span>,</p>
+            <p>Your booking for the event "<span th:text="${event.eventName}"></span>" has been confirmed!</p>
+
+            <div class="event-details">
+                <p><span>Event Name:</span> <span th:text="${event.eventName}"></span></p>
+                <p><span>Event Date:</span> <span th:text="${event.eventDate}"></span></p>
+                <p><span>Location:</span> <span th:text="${event.eventLocation}"></span></p>
+            </div>
+
+            <div class="attendee-details">
+                <p><span>Your Name:</span> <span th:text="${attendeeName}"></span></p>
+                <p><span>Your Email:</span> <span th:text="${attendeeEmail}"></span></p>
+            </div>
+
+            <a th:href="@{/attendee-dashboard/{id}/EventList(id=${id})}" class="go-back-btn">Go Back to Event List</a>
+        </div>
+    </div>
+</body>
+</html>
+ 	

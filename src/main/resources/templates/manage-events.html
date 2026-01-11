@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Events</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 80%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        td a {
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+            display: inline-block;
+            color: white;
+        }
+
+        td a.edit-btn {
+            background-color: #007bff; /* Blue for Edit */
+        }
+
+        td a.delete-btn {
+            background-color: #dc3545; /* Red for Delete */
+        }
+        
+        td a.view-attendees-btn {
+            background-color: #e7f702; 
+        }
+
+        td a:hover {
+            opacity: 0.8;
+        }
+
+        .go-back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #f44336;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .go-back-btn:hover {
+            background-color: #e53935;
+        }
+
+        .go-back-btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Manage Your Events</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Event Name</th>
+                <th>Event Date</th>
+                <th>Location</th>
+                <th>Capacity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="event : ${events}">
+                <tr>
+                    <td th:text="${event.eventName}"></td>
+                    <td th:text="${event.eventDate}"></td>
+                    <td th:text="${event.eventLocation}"></td>
+                    <td th:text="${event.eventCapacity}"></td>
+                    <td>
+                        <a class="edit-btn" th:href="@{/organizer-dashboard/{id}/edit-event/{eventId}(id=${id}, eventId=${event.eventId})}">Edit</a>
+                        <a class="delete-btn" th:href="@{/organizer-dashboard/{id}/delete-event/{eventId}(id=${id}, eventId=${event.eventId})}">Delete</a>
+                        <a class="view-attendees-btn" th:href="@{/organizer-dashboard/{id}/view-attendees/{eventId}(id=${id}, eventId=${event.eventId})}">View Attendees</a>
+                    </td>
+                </tr>
+            </th:block>
+        </tbody>
+    </table>
+
+    <!-- Go Back Button -->
+    <div class="go-back-btn-container">
+        <a th:href="@{/organizer-dashboard/{id}(id=${id})}" class="go-back-btn">Go Back to Dashboard</a>
+    </div>
+</body>
+</html>

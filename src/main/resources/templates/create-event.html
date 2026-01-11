@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Event</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            border: 1px solid #ccc;
+            padding: 20px;
+            width: 400px;
+            margin: 20px auto;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="datetime-local"], input[type="number"] {
+            width: 90%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px; /* Reduced gap between fields */
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .form-group {
+            margin-bottom: 10px; /* Reduced spacing between form groups */
+        }
+
+        .go-back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #f44336;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .go-back-btn:hover {
+            background-color: #e53935;
+        }
+
+        .go-back-btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Create Event</h1>
+    <!-- Use th:action to dynamically bind the form action to the correct URL -->
+    <form th:action="@{/organizer-dashboard/{id}/save-event(id=${id})}" method="post">
+        <div class="form-group">
+            <label for="eventName">Event Name:</label>
+            <input type="text" id="eventName" name="eventName" required>
+        </div>
+        <div class="form-group">
+            <label for="eventDate">Event Date:</label>
+            <input type="datetime-local" id="eventDate" name="eventDate" required>
+        </div>
+        <div class="form-group">
+            <label for="eventLocation">Event Location:</label>
+            <input type="text" id="eventLocation" name="eventLocation" required>
+        </div>
+        <div class="form-group">
+            <label for="eventCapacity">Event Capacity:</label>
+            <input type="number" id="eventCapacity" name="eventCapacity">
+        </div>
+        <input type="submit" value="Create Event">
+    </form>
+
+    <!-- Go Back Button -->
+    <div class="go-back-btn-container">
+        <a th:href="@{/organizer-dashboard/{id}(id=${id})}" class="go-back-btn">Go Back to Dashboard</a>
+    </div>
+</body>
+</html>

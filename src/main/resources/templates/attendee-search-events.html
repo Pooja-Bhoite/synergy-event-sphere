@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Events</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.0/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .heading {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+        }
+        .search-container {
+            margin-top: 30px;
+        }
+        .search-container input {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .search-container button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        .result-container {
+            margin-top: 30px;
+        }
+        .result-container ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .result-container li {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .result-container li span {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 30px;
+        }
+        .btn {
+            margin: 10px 0;
+            font-size: 18px;
+            padding: 15px;
+            width: 250px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        a {
+            text-decoration: none;
+        }
+        .btn:hover {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Heading -->
+        <h1 class="heading">Search for Events</h1>
+
+        <!-- Search Form -->
+        <div class="search-container">
+            <form th:action="@{/attendee-dashboard/{id}/search-events(id=${id})}" method="POST">
+                <input type="text" name="eventName" placeholder="Search by event name" />
+                <input type="text" name="eventLocation" placeholder="Search by event location" />
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <!-- Error Message -->
+        <div th:if="${message != null}" class="alert alert-danger mt-3">
+            <p th:text="${message}"></p>
+        </div>
+
+        <!-- Search Results -->
+        <div class="result-container">
+            <div th:if="${#lists.isEmpty(events)}">
+                <p>No events found matching your criteria.</p>
+            </div>
+
+            <div th:if="${not #lists.isEmpty(events)}">
+                <ul>
+                    <li th:each="event : ${events}">
+                        <span th:text="${event.eventName}"></span>
+                        <p th:text="${event.eventLocation}"></p>
+                        <p th:text="${event.eventDate}"></p>
+                        <!-- Booking Button -->
+                        <a th:href="@{/attendee-dashboard/{id}/book-event/{eventId}(id=${id}, eventId=${event.id})}">
+                            <button class="btn btn-primary">Book Now</button>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div class="btn-container">
+            <a th:href="@{/attendee-dashboard/{id}/EventList(id=${id})}">
+                <button class="btn btn-secondary">Back to Event List</button>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Events</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .event-list {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .event-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .event-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .event-details {
+            font-size: 14px;
+            color: #555;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>List of Events</h1>
+    <div class="event-list">
+        <!-- Loop through events specific to the organizer -->
+        <th:block th:each="event : ${events}">
+            <div class="event-item">
+                <div class="event-title" th:text="${event.eventName}"></div>
+                <div class="event-details">
+                    <span>Date: </span><span th:text="${event.eventDate}"></span><br>
+                    <span>Location: </span><span th:text="${event.eventLocation}"></span><br>
+                    <span>Capacity: </span><span th:text="${event.eventCapacity}"></span><br>
+                    <span>Attendees: </span><span th:text="${event.noOfAttendees}"></span>
+                </div>
+            </div>
+        </th:block>
+    </div>
+</body>
+</html>

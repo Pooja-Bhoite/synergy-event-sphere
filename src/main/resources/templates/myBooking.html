@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Booked Events</title>
+<style>
+body {
+	background-color: #ffffff; /* Set background color to white */
+	font-family: Arial, sans-serif;
+}
+
+.container {
+	margin: 50px auto;
+	max-width: 600px; /* Set the maximum width of the container */
+}
+
+.heading {
+	font-size: 36px;
+	font-weight: bold;
+	color: #333;
+	text-align: center;
+}
+
+.event-list {
+	margin-top: 30px;
+}
+
+.event-item {
+	background-color: #f9f9f9; /* Light gray background for each event */
+	border: 1px solid #ddd; /* Border for each event */
+	border-radius: 8px; /* Rounded corners for each event item */
+	padding: 20px;
+	margin-bottom: 15px;
+	display: flex;
+	justify-content: space-between; /* Align event details and button */
+	align-items: center; /* Center align the items vertically */
+}
+
+.event-title {
+	font-size: 20px;
+	font-weight: bold;
+	color: #333;
+}
+
+.event-details {
+	font-size: 16px;
+	color: #555;
+	margin-top: 10px;
+}
+
+.cancel-btn {
+	padding: 12px 25px;
+	font-size: 18px;
+	background-color: #dc3545; /* Red color for cancel button */
+	color: white;
+	border: none;
+	border-radius: 8px;
+	text-decoration: none;
+	display: inline-block;
+	cursor: pointer;
+	transition: background-color 0.3s ease, transform 0.2s ease, box-shadow
+		0.3s ease;
+}
+
+.cancel-btn:hover {
+	background-color: #c82333;
+	transform: translateY(-2px);
+}
+
+.cancel-btn:active {
+	background-color: #dc3545;
+	transform: translateY(0);
+}
+
+.go-back-btn {
+	display: inline-block;
+	margin-top: 30px;
+	padding: 12px 25px;
+	background-color: #007bff;
+	color: white;
+	border: none;
+	border-radius: 8px;
+	font-size: 16px;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.go-back-btn:hover {
+	background-color: #0056b3;
+	transform: translateY(-2px);
+}
+
+.go-back-btn:active {
+	background-color: #007bff;
+	transform: translateY(0);
+}
+</style>
+</head>
+<body>
+	<div class="container">
+		<h1 class="heading">My Booked Events</h1>
+		<div class="event-list">
+			<!-- Loop through events and display them in the event-item layout -->
+			<th:block th:each="event : ${events}">
+				<div class="event-item">
+					<div>
+						<div class="event-title" th:text="${event.eventName}">Event
+							Name</div>
+						<div class="event-details">
+							<span style="font-weight: bold;">Date: </span><span
+								th:text="${event.eventDate}"> </span><br> <span
+								style="font-weight: bold;">Location: </span><span
+								th:text="${event.eventLocation}"></span>
+						</div>
+					</div>
+					<!-- Cancel Button -->
+					<a
+						th:href="@{/attendee-dashboard/{id}/cancel-booking/{eventId}(id=${attendeeId}, eventId=${event.eventId})}"
+						class="cancel-btn">Cancel Booking</a>
+					<div th:if="${message != null}" class="alert alert-success">
+						<p th:text="${message}"></p>
+					</div>
+
+				</div>
+			</th:block>
+			<a th:href="@{/attendee-dashboard/{id}(id=${id})}"
+				class="go-back-btn">Go Back to Dashboard</a>
+		</div>
+	</div>
+</body>
+</html>
